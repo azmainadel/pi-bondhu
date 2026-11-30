@@ -15,7 +15,9 @@ function formatTokens(count: number): string {
   if (count < 10_000) return `${(count / 1_000).toFixed(1)}k`;
   if (count < 1_000_000) return `${Math.round(count / 1_000)}k`;
   if (count < 10_000_000) return `${(count / 1_000_000).toFixed(1)}M`;
-  return `${Math.round(count / 1_000_000)}M`;
+  if (count < 1_000_000_000) return `${Math.round(count / 1_000_000)}M`;
+  if (count < 10_000_000_000) return `${(count / 1_000_000_000).toFixed(1)}B`;
+  return `${Math.round(count / 1_000_000_000)}B`;
 }
 
 const PROVIDER_ALIASES: Record<string, string> = {
@@ -58,13 +60,16 @@ function sessionUsage(entries: any[]): { input: number; output: number; cacheRea
 
 // --- Session metadata helpers ---
 
-/** Compact elapsed time: "42m" below an hour, "1h 5m" above. */
+/** Compact elapsed time: "42m" below an hour, "1h 5m" below a day, "10d 20h" above. */
 function formatElapsed(ms: number): string {
   const totalMin = Math.floor(ms / 60_000);
   if (totalMin < 60) return `${totalMin}m`;
   const h = Math.floor(totalMin / 60);
   const m = totalMin % 60;
-  return m ? `${h}h ${m}m` : `${h}h`;
+  if (h < 24) return m ? `${h}h ${m}m` : `${h}h`;
+  const d = Math.floor(h / 24);
+  const restH = h % 24;
+  return restH ? `${d}d ${restH}h` : `${d}d`;
 }
 
 /** Session start time from the earliest timestamped entry; falls back to now. */
