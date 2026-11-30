@@ -2,7 +2,17 @@
 
 All notable changes to pi-emote will be documented in this file.
 
-## v0.3.0
+## [0.3.4]
+
+### Fixed
+- **Billion-token formatting** — token counts of 1B and above now display as `1.0B` instead of `1013M`.
+- **Day-tier elapsed time** — sessions beyond 24 hours now show `10d 20h` instead of `260h 59m`.
+
+### Packaging
+- `CHANGELOG.md` now ships in the npm tarball so Pi can show package update changelogs.
+- Changelog headings use the `## [x.y.z]` format Pi's changelog parser reads.
+
+## [0.3.0]
 
 ### Added
 - **Multi-line ASCII emotes** — ASCII frames now support 8×4 multi-line canvas with ANSI color codes. Frames can be defined as arrays of strings in `ascii.yaml`.
@@ -20,7 +30,7 @@ All notable changes to pi-emote will be documented in this file.
 ### Fixed
 - **Kitty ghost image artifacts** — previous kitty placements are deleted before re-rendering, since kitty images live on a separate display layer not cleared by `\x1b[2K`.
 
-## v0.2.10
+## [0.2.10]
 
 ### Added
 - **Context usage progress bar** — Visual 20-segment bar with eighth-block granularity. Cache (░) and input (█) portions are shown per segment; input wins when both occupy the same bin.
@@ -33,7 +43,7 @@ All notable changes to pi-emote will be documented in this file.
 - **`formatTokens` uses uppercase `K`** — Kilo suffix now uppercase for consistency.
 - **Empty bin char** — Changed from `-` to space for a cleaner look.
 
-## v0.2.9
+## [0.2.9]
 
 ### Added
 - **Red emote**
@@ -42,12 +52,12 @@ All notable changes to pi-emote will be documented in this file.
 - **hideBelow default to 40** — Fit all content in narrow terminals by default.
 - **claude emote** — Claude family of models show red emote by default.
 
-## v0.2.8
+## [0.2.8]
 
 ### Fixed
 - **ASCII YAML escape sequences** — `\"` and `\\` in `ascii.yaml` double-quoted strings are now correctly decoded (e.g. `think hard` and `tool` frames in the default set).
 
-## v0.2.7
+## [0.2.7]
 
 ### Added
 - **Multiple ASCII emote sets** — ASCII sets now use the same resolution/lookup machinery as image sets. Each set is a directory with an `ascii.yaml` file.
@@ -59,7 +69,7 @@ All notable changes to pi-emote will be documented in this file.
 - `emotes/ascii/fallback.yaml` renamed to `emotes/ascii/ascii.yaml`.
 - Removed `setName === "ascii"` special case — ASCII sets are now resolved through the standard emote set lookup.
 
-## v0.2.6
+## [0.2.6]
 
 ### Added
 - **TmuxKittyUnicodeRenderer** — pane-safe image rendering through tmux using kitty Unicode placeholders (U+10EEEE). Images stay within their pane and clean up on session switch.
@@ -74,12 +84,12 @@ All notable changes to pi-emote will be documented in this file.
 ### Fixed
 - **Multiplexer routing bug** — concrete render values (e.g., `"ascii"`) from extension defaults were being ignored, falling through to auto-detection.
 
-## v0.2.5
+## [0.2.5]
 
 ### Changed
 - **Multiplexer defaults reverted to ASCII** — tmux/zellij/screen default to `"ascii"` pending renderer fix. Users can opt in to image rendering with `{ "match": "tmux", "render": "auto" }` in their config.
 
-## v0.2.4
+## [0.2.4]
 
 ### Added
 - **tmux passthrough rendering** — image avatars now work through tmux using DCS passthrough. Auto-detects outer terminal via `tmux show-environment TERM_PROGRAM`.
@@ -96,7 +106,7 @@ All notable changes to pi-emote will be documented in this file.
 - Multiplexer warnings are suppressed when the user explicitly configures a concrete render value.
 - Widget supports `padMode: "skip"` for tmux iTerm2 layout (cursor-right instead of spaces on image row).
 
-## v0.2.3
+## [0.2.3]
 
 ### Added
 - **Configurable terminal renderer whitelist** — override image protocol per terminal via `terminals` config array.
@@ -106,7 +116,7 @@ All notable changes to pi-emote will be documented in this file.
 ### Fixed
 - **Config merge semantics** — emote entries now correctly append across config layers; terminal entries merge by `match` key.
 
-## v0.2.2
+## [0.2.2]
 
 ### Fixed
 - **Image row overflow** — row calculation now uses the same column count as the actual render, fixing avatar bleeding into content below.
@@ -114,7 +124,7 @@ All notable changes to pi-emote will be documented in this file.
 - **Consistent sizing** — image width, row calculation, and widget padding all use `config.size` consistently (removed off-by-one from `size + 1`).
 - Custom Kitty escape sequence builder replaces pi-tui's `encodeKitty`, enabling protocol params (`Y` offset) not exposed by the library.
 
-## v0.2.1
+## [0.2.1]
 
 ### Added
 - **ASCII fallback renderer** — terminals without image support (tmux, Alacritty, VSCode, etc.) now show text-based emotes instead of nothing.
@@ -142,7 +152,7 @@ All notable changes to pi-emote will be documented in this file.
 - Image width increased by 1 cell for better visual sizing in both protocols.
 - I/O token stats (`↑input ↓output`) now shown even when zero.
 
-## v0.2.0
+## [0.2.0]
 
 Initial alpha release.
 

@@ -1,6 +1,6 @@
 {
   "name": "pi-bondhu",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Animated pixel-art emote widget for pi TUI",
   "author": "Adel",
   "license": "MIT",
@@ -25,6 +25,7 @@
     "emotes",
     "config.json",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "pi": {
@@ -35,5 +36,8 @@
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
     "@earendil-works/pi-tui": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.10"
   }
 }
