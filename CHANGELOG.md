@@ -2,6 +2,11 @@
 
 All notable changes to pi-emote will be documented in this file.
 
+## [0.3.5]
+
+### Removed
+- **arwa emote set** — unused by any default config; shrinks the published tarball.
+
 ## [0.3.4]
 
 ### Fixed
